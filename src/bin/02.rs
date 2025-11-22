@@ -23,8 +23,11 @@ pub fn part_one(input: &str) -> Option<u32> {
         input
             .lines()
             .map(|l| {
-                let mut dimensions: Vec<u32> =
-                    l.split('x').map(|d| d.parse::<u32>().unwrap()).collect();
+                l.split('x')
+                    .map(|d| d.parse::<u32>().unwrap())
+                    .collect::<Vec<u32>>()
+            })
+            .map(|mut dimensions| {
                 dimensions.sort();
                 Dimensions(dimensions[0], dimensions[1], dimensions[2])
             })
@@ -38,8 +41,11 @@ pub fn part_two(input: &str) -> Option<u32> {
         input
             .lines()
             .map(|l| {
-                let mut dimensions: Vec<u32> =
-                    l.split('x').map(|d| d.parse::<u32>().unwrap()).collect();
+                l.split('x')
+                    .map(|d| d.parse::<u32>().unwrap())
+                    .collect::<Vec<u32>>()
+            })
+            .map(|mut dimensions| {
                 dimensions.sort();
                 Dimensions(dimensions[0], dimensions[1], dimensions[2])
             })

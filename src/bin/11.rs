@@ -5,13 +5,15 @@ advent_of_code::solution!(11);
 const RANGE_START: u8 = b'a';
 const RANGE_END: u8 = b'z';
 
+const BAD_CHARS: [u8; 3] = [b'i', b'o', b'l'];
+
 fn contains_sequential(pw: &[u8]) -> bool {
     pw.iter()
         .tuple_windows()
         .any(|(&a, &b, &c)| a == b - 1 && b == c - 1)
 }
 fn does_not_contain_invalid_characters(pw: &[u8]) -> bool {
-    !pw.iter().any(|&ch| ch == b'i' || ch == b'o' || ch == b'l')
+    !pw.iter().any(|&ch| BAD_CHARS.contains(&ch))
 }
 fn contains_two_nonoverlapping_pairs(pw: &[u8]) -> bool {
     let mut found_first_pair = false;
@@ -58,7 +60,7 @@ fn increment(pw: &mut [u8]) {
             pw[index] = RANGE_START;
         } else {
             pw[index] += 1;
-            if pw[index] == b'i' || pw[index] == b'o' || pw[index] == b'l' {
+            if BAD_CHARS.contains(&pw[index]) {
                 pw[index] += 1;
             }
             break;
